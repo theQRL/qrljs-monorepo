@@ -61,7 +61,7 @@
     "tsc": "../../config/cli/ts-compile.sh"
   },
   "dependencies": {
-    "@noble/hashes": "^2.0.1",
+    "@noble/hashes": "^2.5.1",
     "@theqrl/mldsa87": "^2.2.0",
     "@theqrl/rlp": "^1.0.1",
     "@theqrl/util": "^1.0.1"
