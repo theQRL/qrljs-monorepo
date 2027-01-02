@@ -1,6 +1,6 @@
 {
   "name": "@theqrl/statemanager",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "In-memory QRL account, storage, and genesis state manager",
   "keywords": [
     "qrl",
@@ -55,9 +55,9 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.5.1",
-    "@theqrl/mpt": "^1.0.1",
-    "@theqrl/rlp": "^1.0.1",
-    "@theqrl/util": "^1.0.1"
+    "@theqrl/mpt": "^2.0.0",
+    "@theqrl/rlp": "^2.0.0",
+    "@theqrl/util": "^2.0.0"
   },
   "devDependencies": {},
   "publishConfig": {
