@@ -3,16 +3,18 @@ import { assert, describe, it } from 'vitest'
 
 import { qrl } from '../../src/index.ts'
 
-// The wallet of the seed 01 02 .. 30, and a transaction, as they were given
-// to go-qrl: the hashes and the sender are those go-qrl has for them.
+// The wallet of the seed 01 02 .. 30, and a transaction. ADDRESS matches
+// go-qrllib v0.12.0 and the signing hashes are those go-qrl has. SIGNED_HASH
+// and SIGNED_HASH_5 were regenerated here for the SHAKE-256 key derivation and
+// are to be confirmed against go-qrl once it uses go-qrllib v0.12.0.
 const SEED = Uint8Array.from({ length: 48 }, (_, i) => i + 1)
-const ADDRESS = `0x${'82f78b319474280f1a3c9937c6160d0842588f4707a32594ca396ef7000b5f24'}${'864a7d72e74054643f1447f6165e4d49c6a54b6bd7fdf3e907f4182e3b4447c3'}`
+const ADDRESS = `0x${'ea982f88cb0761ae8bacf8a14a772f7f495ea06f3878fac6fec1aec6d569ed80'}${'2a48c4027bbb47b7c71be09ff08a8ca319028dbe45ca50f308fb8bdfcda34fe4'}`
 // The transaction of chain 1, for the signer of chain 1.
 const SIGNING_HASH = `0x${'046e49f42e0f2a5b621b108361965e10b6c5e24b309c9761b748aca8c10e8ad4'}${'073ae41f28704bc2ab2cb8f5d5d3c996555ac437ca924c0bfc96fb9914c496fa'}`
-const SIGNED_HASH = `0x${'7df99dd9c16f84f8f0a11e8d80394031bc04b762207aac1f4cbfead076ae0e20'}${'faf233ac207f31816adc23084ba0340da12ef98681e7db1d2a7c9390f042fe18'}`
+const SIGNED_HASH = `0x${'da0813a1629e9147c9c76574ce9274381a1b693d26a8fa3f5122265533bdf083'}${'824bd31029abd0dda4de05b7d90e5b4dc294d02e183e4e13e24bae83ea43c7dd'}`
 // The transaction that names no chain, for the signer of chain 5.
 const SIGNING_HASH_5 = `0x${'60c32ab73da1830de76933b9839a8ad5c2d4cf5a3e64af175602468f1f70f98b'}${'aaa9724fef086ca69274775f86612b48978e23c0fc76e14653816a8fad0cfd7c'}`
-const SIGNED_HASH_5 = `0x${'696ea359ec860fe96ac6013514ed5c4435ade944c299469973fc17a927e937e1'}${'913d08d45e63dcfc6c7ba8648415fac8663f1716cdc366555ec07ab213f6f6bc'}`
+const SIGNED_HASH_5 = `0x${'000f049b91baa0b5982de55689dcee9a1d0cc235b9751232e5aa4c23ed908f1e'}${'bd74b90f1c1888ad021b540a679e8596e152c944b3f01a928b3105c30c660545'}`
 
 const wallet = qrl.MLDSA87Wallet.fromSeed(SEED)
 // go-qrl was asked for deterministic signatures, to have them made again here.

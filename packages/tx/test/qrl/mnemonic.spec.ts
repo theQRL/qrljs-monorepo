@@ -8,7 +8,7 @@ import { qrl } from '../../src/index.ts'
 
 // The seed 01 02 .. 30, and what go-qrllib makes of it.
 const SEED = Uint8Array.from({ length: 48 }, (_, i) => i + 1)
-const ADDRESS = `0x${'82f78b319474280f1a3c9937c6160d0842588f4707a32594ca396ef7000b5f24'}${'864a7d72e74054643f1447f6165e4d49c6a54b6bd7fdf3e907f4182e3b4447c3'}`
+const ADDRESS = `0x${'ea982f88cb0761ae8bacf8a14a772f7f495ea06f3878fac6fec1aec6d569ed80'}${'2a48c4027bbb47b7c71be09ff08a8ca319028dbe45ca50f308fb8bdfcda34fe4'}`
 const MNEMONIC = [
   'absorb aback absorb burial age final alpha loaf april rarity athens tend',
   'badly banana bay drum betray invade blush people brain spider buggy active',

@@ -8,13 +8,13 @@ import { qrl } from '../../src/index.ts'
 // The seed 01 02 .. 30, and what go-qrl makes of it.
 const SEED = Uint8Array.from({ length: 48 }, (_, i) => i + 1)
 const EXTENDED_SEED = `0x010000${bytesToHex(SEED).slice(2)}` as const
-const ADDRESS = `0x${'82f78b319474280f1a3c9937c6160d0842588f4707a32594ca396ef7000b5f24'}${'864a7d72e74054643f1447f6165e4d49c6a54b6bd7fdf3e907f4182e3b4447c3'}`
-const PUBLIC_KEY_HASH = `0x${'c6915f1c52e64a200181e5aba86e6c9abece6bc01d9e30637c897c6ef2bea7ec'}${'edcf96c148131359753141e3e88c277869a2bdc83f176cda313a95316424dffd'}`
+const ADDRESS = `0x${'ea982f88cb0761ae8bacf8a14a772f7f495ea06f3878fac6fec1aec6d569ed80'}${'2a48c4027bbb47b7c71be09ff08a8ca319028dbe45ca50f308fb8bdfcda34fe4'}`
+const PUBLIC_KEY_HASH = `0x${'663224a0b4c5896fa25b2d63f137e1683bfc575c728f1b2f7f75ee04bfc4743e'}${'54b3e4ef5503ebddb2b02047a587698f249e403fc92bfcb200637692cde2c024'}`
 // A digest, and the hash of the deterministic signature go-qrl makes of it.
 const DIGEST = hexToBytes(
   `0x${'046e49f42e0f2a5b621b108361965e10b6c5e24b309c9761b748aca8c10e8ad4'}${'073ae41f28704bc2ab2cb8f5d5d3c996555ac437ca924c0bfc96fb9914c496fa'}`,
 )
-const SIGNATURE_HASH = `0x${'7d502e0cc3ffe4180dfcbdaa5fb964be4b5116c10e2924fe403fb2ea62a3a8ee'}${'566d536967a821d56b62ec16fc33e42f5b1171056b59ee2cc2a47e4393dce856'}`
+const SIGNATURE_HASH = `0x${'0c86422548f4eb25ac15154cdc5dcc0606cb62be73a28360991723d640d847e9'}${'d8e440cbb5f522deb69266368f023236efe95857d2d4df31d679248f65d92bb6'}`
 
 function code(action: () => unknown): string {
   try {

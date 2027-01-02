@@ -224,9 +224,11 @@ describe('insertChain', () => {
   })
 
   it('derives the senders of the transactions of a block from their signatures', async () => {
-    // A block with two transfers of the wallet of the seed 01 02 .. 30, as
-    // go-qrl built it and took it: the hashes, the roots and the balances
-    // are those go-qrl has.
+    // A block with two transfers of the wallet of the seed 01 02 .. 30. The
+    // receipts root and the balances are those go-qrl has. The genesis hash,
+    // the state root and the block hash depend on the wallet's address; they
+    // were regenerated here for the SHAKE-256 key derivation and are to be
+    // confirmed against go-qrl once it uses go-qrllib v0.12.0.
     const wallet = txQrl.MLDSA87Wallet.fromSeed(Uint8Array.from({ length: 48 }, (_, i) => i + 1))
     // go-qrl was asked for deterministic signatures, to have them made again here.
     const deterministic: txQrl.Wallet = {
@@ -249,7 +251,7 @@ describe('insertChain', () => {
     const genesis = blockchain.genesisBlock
     assert.strictEqual(
       bytesToHex(genesis.hash()),
-      `0x${'c9367be7020ac7cee5c3d41b63398d7395f6dd4cc1cbbcc7e9bba1faa749debd'}${'c7c17803420291c44b9dec9d6e70d4fd529e49827d1d939632c661614975a266'}`,
+      `0x${'2df267e454d13e58ac3dede69a621e1de6ad006e3de69f0364a4a9fd44bb623c'}${'0bb034869540bfb6b4aad8bf90c7866cd47658c8214e0907195803e81390c73f'}`,
     )
     const stateManager = new stateQrl.StateManager()
     await stateManager.applyGenesisState(alloc)
@@ -282,7 +284,7 @@ describe('insertChain', () => {
           coinbase: address(0x0c),
           baseFee: genesis.header.calcNextBaseFee(),
           stateRoot: hexToBytes(
-            `0x${'64091b79eab556315e1730f03034b20d1a34b2b3f78bf85d6f12f34df6befc50'}${'ce181eb28bbad08c5d1b4f59800c56f669646413ae8ac8e2d7f9024682109674'}`,
+            `0x${'d61d730db8341b811dd6fc7e5fd5f282b496a906086824c6efe32d820ccf1982'}${'ad524d8f08fe0db7d238f74841b8741c4ef0bfbaa3dd4d06ea472dd86d58d742'}`,
           ),
           receiptsRoot: hexToBytes(
             `0x${'b37715c7e4a96abd1e2b4dfe42cd1bd3508a29e5e4282387912c6105baeeebd8'}${'58817b58bbb72e42999daf954fa837ffc989f7b700e95602106e4255f0d4af41'}`,
@@ -297,7 +299,7 @@ describe('insertChain', () => {
     const signed = await block(transfers)
     assert.strictEqual(
       bytesToHex(signed.hash()),
-      `0x${'4f09c472849add457e404937f370b4161e311c6de4ec6885554f2b1ae8137087'}${'fe25951c17af0981f30242abca074a5364c95385131400b497d04c819b1eb681'}`,
+      `0x${'ee04e0b2dc9b7750fbff66492410abff8af87d22e941160c8419901e7e29318a'}${'25717f98ea02d5f560d300bd8ebaea3509a72760ec610e9685b636014dbc4a5d'}`,
     )
 
     // A signature that is not one over its transaction: go-qrl does not
