@@ -1,4 +1,3 @@
-import { sha256 } from '@noble/hashes/sha2.js'
 import { shake256 } from '@noble/hashes/sha3.js'
 import { randomBytes } from '@noble/hashes/utils.js'
 import {
@@ -24,6 +23,9 @@ import { signingError } from './signing.ts'
 // The context of every signature of a wallet: "ZOND", a version, and the
 // descriptor of the wallet.
 const SIGNING_CONTEXT_PREFIX = new Uint8Array([0x5a, 0x4f, 0x4e, 0x44, 0x01])
+
+// The seed ML-DSA-87 makes its keys of.
+const MLDSA87_KEY_SEED_BYTES = 32
 
 /** How a wallet is asked to sign. */
 export interface SignOptions {
@@ -109,8 +111,10 @@ export class MLDSA87Wallet implements Wallet {
     this.descriptor = new Uint8Array([MLDSA87_WALLET_TYPE, 0, 0])
     this.publicKey = new Uint8Array(MLDSA87_PUBLIC_KEY_BYTES)
     this.#secretKey = new Uint8Array(CryptoSecretKeyBytes)
-    // The keys are made of the SHA-256 hash of the seed.
-    const keySeed = sha256(this.#seed)
+    // key seed = SHAKE-256(descriptor || seed, 32)
+    const extendedSeed = concatBytes(this.descriptor, this.#seed)
+    const keySeed = shake256(extendedSeed, { dkLen: MLDSA87_KEY_SEED_BYTES })
+    extendedSeed.fill(0)
     cryptoSignKeypair(keySeed, this.publicKey, this.#secretKey)
     keySeed.fill(0)
   }
