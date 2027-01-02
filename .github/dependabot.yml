@@ -14,6 +14,12 @@ updates:
         versions: ["10.x"]
       - dependency-name: "@eslint/js"
         versions: ["10.x"]
+      # typescript-eslint supports TypeScript below 6.1.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
+      # This binary has to be the version of the rollup that vite installs.
+      - dependency-name: "@rollup/rollup-linux-x64-gnu"
+        update-types: ["version-update:semver-major"]
     groups:
       dev-dependencies:
         patterns:

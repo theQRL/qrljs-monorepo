@@ -117,26 +117,31 @@ jobs:
       # or not anything was published by this run: a run that comes after
       # one that stopped part way, or after a publish by hand, still makes
       # the GitHub releases that are missing.
+      #
+      # npm accepts a publish and then processes it before serving it. The
+      # 2.0.0 packages took about two and a half minutes to appear, found
+      # on the last of ten attempts. Each package now gets up to ten minutes.
       - name: Verify release is live on npm
         env:
           RELEASE_VERSION: ${{ steps.plan.outputs.version }}
         run: |
           set -euo pipefail
+          attempts=40
           for manifest in packages/*/package.json; do
             name="$(node -p "require('./${manifest}').name")"
             ok=""
-            for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            for attempt in $(seq 1 "${attempts}"); do
               served="$(npm view "${name}@${RELEASE_VERSION}" version 2>/dev/null || true)"
               if [ "${served}" = "${RELEASE_VERSION}" ]; then
                 echo "${name}@${RELEASE_VERSION} confirmed on attempt ${attempt}"
                 ok=1
                 break
               fi
-              echo "${name} not yet visible (attempt ${attempt}/10); retrying in 15s"
+              echo "${name} not yet visible (attempt ${attempt}/${attempts}); retrying in 15s"
               sleep 15
             done
             if [ -z "${ok}" ]; then
-              echo "::error::${name}@${RELEASE_VERSION} is not served by the registry after 10 attempts. Run this workflow again: the packages that were published are left as they are."
+              echo "::error::${name}@${RELEASE_VERSION} is not served by the registry after ${attempts} attempts. Run this workflow again: the packages that were published are left as they are."
               exit 1
             fi
           done
