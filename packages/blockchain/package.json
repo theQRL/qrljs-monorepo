@@ -1,6 +1,6 @@
 {
   "name": "@theqrl/blockchain",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "QRL blockchain: the blocks of a chain, its head, and the rules a block is taken by",
   "keywords": [
     "qrl",
@@ -54,9 +54,9 @@
     "tsc": "../../config/cli/ts-compile.sh"
   },
   "dependencies": {
-    "@theqrl/block": "^1.0.1",
-    "@theqrl/statemanager": "^1.0.1",
-    "@theqrl/util": "^1.0.1"
+    "@theqrl/block": "^2.0.0",
+    "@theqrl/statemanager": "^2.0.0",
+    "@theqrl/util": "^2.0.0"
   },
   "devDependencies": {},
   "engines": {

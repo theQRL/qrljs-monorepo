@@ -1,6 +1,6 @@
 {
   "name": "@theqrl/rlp",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "Recursive Length Prefix encoding helper retained for QRL serialization",
   "keywords": [
     "qrl",

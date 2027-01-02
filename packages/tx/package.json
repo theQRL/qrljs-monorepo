@@ -1,6 +1,6 @@
 {
   "name": "@theqrl/tx",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "QRL transaction construction, serialization, and signing helpers",
   "keywords": [
     "qrl",
@@ -63,8 +63,8 @@
   "dependencies": {
     "@noble/hashes": "^2.5.1",
     "@theqrl/mldsa87": "^2.2.0",
-    "@theqrl/rlp": "^1.0.1",
-    "@theqrl/util": "^1.0.1"
+    "@theqrl/rlp": "^2.0.0",
+    "@theqrl/util": "^2.0.0"
   },
   "devDependencies": {},
   "engines": {
